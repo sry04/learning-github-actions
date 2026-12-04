@@ -1,10 +1,6 @@
 import { SQL } from "bun";
-
-type Product = {
-  id: number;
-  name: string;
-  price: number;
-};
+import type { Product } from "./src/product-utils.ts";
+import { parseProductId } from "./src/product-utils.ts";
 
 const db = new SQL({
   adapter: "mysql",
@@ -481,14 +477,6 @@ function renderCrudPage(): string {
   </script>
 </body>
 </html>`;
-}
-
-function parseProductId(pathname: string, prefix: string): number | null {
-  if (!pathname.startsWith(prefix)) return null;
-  const rawId = pathname.slice(prefix.length);
-  if (!/^\d+$/.test(rawId)) return null;
-  const id = Number(rawId);
-  return Number.isSafeInteger(id) && id > 0 ? id : null;
 }
 
 Bun.serve({

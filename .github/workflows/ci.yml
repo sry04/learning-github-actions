@@ -11,6 +11,8 @@ jobs:
         uses: oven-sh/setup-bun@v2
       - name: Pasang dependency
         run: bun ci
+      - name: Uji kasus pertama (total harga x jumlah)
+        run: bun test tests/total.test.ts
       - name: Periksa TypeScript
         run: bun run typecheck
       - name: Jalankan pengujian
