@@ -17,7 +17,7 @@ describe("parseProductId", () => {
 
   test("returns null for unsafe integer IDs", () => {
     expect(
-      parseProductId("/api/products/9007199254740992", "/api/products/")
+      parseProductId("/api/products/9007199254740992", "/api/products/"),
     ).toBeNull();
   });
 });

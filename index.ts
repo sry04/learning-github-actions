@@ -2,6 +2,11 @@ import { SQL } from "bun";
 import type { Product } from "./src/product-utils.ts";
 import { parseProductId } from "./src/product-utils.ts";
 
+type ProductRequestBody = {
+  name?: unknown;
+  price?: unknown;
+};
+
 const db = new SQL({
   adapter: "mysql",
   hostname: process.env.DB_HOST,
@@ -504,15 +509,17 @@ Bun.serve({
               message: "Data produk kosong",
               products: [],
             },
-            { status: 200 }
+            { status: 200 },
           );
         }
         return Response.json(products);
       } catch (error) {
         console.error("Gagal mengambil data produk dari MySQL:", error);
         return Response.json(
-          { error: "Gagal terhubung ke database atau menjalankan query produk" },
-          { status: 500 }
+          {
+            error: "Gagal terhubung ke database atau menjalankan query produk",
+          },
+          { status: 500 },
         );
       }
     }
@@ -526,7 +533,7 @@ Bun.serve({
         console.error("Error GET /api/products:", error);
         return Response.json(
           { error: "Gagal mengambil data produk dari database" },
-          { status: 500 }
+          { status: 500 },
         );
       }
     }
@@ -534,16 +541,16 @@ Bun.serve({
     // CREATE produk baru
     if (method === "POST" && pathname === "/api/products") {
       try {
-        const body = (await request.json().catch(() => null)) as
-          | { name?: any; price?: any }
-          | null;
+        const body = (await request
+          .json()
+          .catch(() => null)) as ProductRequestBody | null;
         const name = typeof body?.name === "string" ? body.name.trim() : "";
         const price = Number(body?.price);
 
         if (!name || !Number.isFinite(price) || price < 0) {
           return Response.json(
             { error: "Input tidak valid. Isi nama produk dan harga (>= 0)." },
-            { status: 400 }
+            { status: 400 },
           );
         }
 
@@ -552,20 +559,22 @@ Bun.serve({
           VALUES (${name}, ${Math.round(price)})
         `;
 
-        const insertId = Number(result?.lastInsertRowid ?? result?.insertId ?? 0);
+        const insertId = Number(
+          result?.lastInsertRowid ?? result?.insertId ?? 0,
+        );
         return Response.json(
           {
             id: insertId,
             name,
             price: Math.round(price),
           },
-          { status: 201 }
+          { status: 201 },
         );
       } catch (error) {
         console.error("Error POST /api/products:", error);
         return Response.json(
           { error: "Gagal menambah produk ke database" },
-          { status: 500 }
+          { status: 500 },
         );
       }
     }
@@ -575,16 +584,16 @@ Bun.serve({
     if (productId !== null) {
       if (method === "PUT") {
         try {
-          const body = (await request.json().catch(() => null)) as
-            | { name?: any; price?: any }
-            | null;
+          const body = (await request
+            .json()
+            .catch(() => null)) as ProductRequestBody | null;
           const name = typeof body?.name === "string" ? body.name.trim() : "";
           const price = Number(body?.price);
 
           if (!name || !Number.isFinite(price) || price < 0) {
             return Response.json(
               { error: "Input tidak valid. Isi nama produk dan harga (>= 0)." },
-              { status: 400 }
+              { status: 400 },
             );
           }
 
@@ -594,7 +603,7 @@ Bun.serve({
           if (!Array.isArray(existing) || existing.length === 0) {
             return Response.json(
               { error: "Produk tidak ditemukan" },
-              { status: 404 }
+              { status: 404 },
             );
           }
 
@@ -613,7 +622,7 @@ Bun.serve({
           console.error("Error PUT /api/products/:id:", error);
           return Response.json(
             { error: "Gagal memperbarui produk di database" },
-            { status: 500 }
+            { status: 500 },
           );
         }
       }
@@ -626,7 +635,7 @@ Bun.serve({
           if (!Array.isArray(existing) || existing.length === 0) {
             return Response.json(
               { error: "Produk tidak ditemukan" },
-              { status: 404 }
+              { status: 404 },
             );
           }
 
@@ -639,7 +648,7 @@ Bun.serve({
           console.error("Error DELETE /api/products/:id:", error);
           return Response.json(
             { error: "Gagal menghapus produk dari database" },
-            { status: 500 }
+            { status: 500 },
           );
         }
       }

@@ -19,5 +19,3 @@ jobs:
         run: bun test
       - name: Periksa kualitas kode
         run: bun run lint
-
-

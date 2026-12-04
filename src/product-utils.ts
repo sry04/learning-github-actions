@@ -4,7 +4,10 @@ export type Product = {
   price: number;
 };
 
-export function parseProductId(pathname: string, prefix: string): number | null {
+export function parseProductId(
+  pathname: string,
+  prefix: string,
+): number | null {
   if (!pathname.startsWith(prefix)) return null;
   const rawId = pathname.slice(prefix.length);
   if (!/^\d+$/.test(rawId)) return null;
