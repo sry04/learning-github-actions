@@ -534,7 +534,9 @@ Bun.serve({
     // CREATE produk baru
     if (method === "POST" && pathname === "/api/products") {
       try {
-        const body = await request.json().catch(() => null);
+        const body = (await request.json().catch(() => null)) as
+          | { name?: any; price?: any }
+          | null;
         const name = typeof body?.name === "string" ? body.name.trim() : "";
         const price = Number(body?.price);
 
@@ -573,7 +575,9 @@ Bun.serve({
     if (productId !== null) {
       if (method === "PUT") {
         try {
-          const body = await request.json().catch(() => null);
+          const body = (await request.json().catch(() => null)) as
+            | { name?: any; price?: any }
+            | null;
           const name = typeof body?.name === "string" ? body.name.trim() : "";
           const price = Number(body?.price);
 
