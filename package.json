@@ -1,15 +1,16 @@
 {
-  "name": "mini-product-service",
-  "module": "index.ts",
-  "type": "module",
+  "name": "wst12-security-lab",
   "private": true,
+  "type": "module",
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "dev": "bun --watch src/index.ts",
+    "start": "bun src/index.ts",
     "test": "bun test",
-    "lint": "biome check ."
+    "audit": "bun audit",
+    "typecheck": "bunx tsc --noEmit"
   },
+  "module": "src/index.ts",
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
     "@types/bun": "latest"
   },
   "peerDependencies": {
