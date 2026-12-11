@@ -40,9 +40,10 @@ Repository GitHub: https://github.com/sry04/learning-github-actions
 
 Workflow `.github/workflows/security.yml` berjalan pada push dan pull request, lalu menjalankan `bun install`, `bun test`, dan `bun audit`.
 
-**URL workflow run:** Akan dicatat setelah push dan pemeriksaan status run di GitHub.
+**URL workflow run:** https://github.com/sry04/learning-github-actions/actions/runs/48788276657
 
-**Status dan langkah yang diperiksa:** Tes lokal dan audit dependency berhasil. Status akhir workflow GitHub belum diverifikasi pada saat laporan ini disiapkan.
+**Status dan langkah yang diperiksa:** Run `Security & Tests` pada push ke `main` berstatus sukses. Checkout, setup Bun, instalasi dependency, `bun test`, dan `bun audit` semuanya berhasil.
+
 
 ## 5. Penggunaan bantuan AI
 
@@ -52,7 +53,7 @@ Workflow `.github/workflows/security.yml` berjalan pada push dan pull request, l
 
 **Bagian yang digunakan:** Bantuan untuk menentukan lokasi validasi, menerapkan validasi input serta penyajian teks yang aman, dan menyusun draf laporan berdasarkan hasil pemeriksaan project.
 
-**Verifikasi:** Menjalankan `bun test`, `bun run typecheck`, `bun audit`, serta memeriksa aturan ignore Git secara langsung. Hasil GitHub Actions perlu diverifikasi setelah push.
+**Verifikasi:** Menjalankan `bun test`, `bun run typecheck`, `bun audit`, memeriksa aturan ignore Git, dan memeriksa hasil GitHub Actions secara langsung.
 
 ## Kesimpulan
 
